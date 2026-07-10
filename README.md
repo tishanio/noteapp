@@ -1,110 +1,82 @@
-Install Ansible (Control Node)
-👉 On Ubuntu/Debian
-Bash
-sudo apt update
-sudo apt install ansible -y
-👉 Verify installation
-Bash
-ansible --version
-🖥️ 2. Prepare Target Server (Managed Node)
-Make sure:
-Target machine has SSH enabled
-You know its IP address
-Python is installed
-Install Python (if not present)
-Bash
-sudo apt install python3 -y
-🔑 3. Setup SSH Access (Passwordless Recommended)
-On control node:
-Bash
-ssh-keygen
-ssh-copy-id username@target_ip
-Test:
-Bash
-ssh username@target_ip
-📂 4. Create Inventory File
-Create a file named hosts:
-INI
-[web]
-192.168.1.10 ansible_user=ubuntu
-📋 5. Test Connection
-Bash
-ansible -i hosts web -m ping
-✔ Expected output:
+# TripBro - AI Travel Planner PWA
 
-"ping": "pong"
-🌐 6. Create Ansible Playbook
-Create file: deploy_web.yml
-YAML
----
-- name: Deploy Simple Web Application
-  hosts: web
-  become: yes
+TripBro is a smart travel planning app that uses artificial intelligence to help you create perfect trip itineraries. It's built as a Progressive Web App (PWA) using React, Vite, and Tailwind CSS, so it works great on both desktop and mobile devices.
 
-  tasks:
-    - name: Install Apache
-      apt:
-        name: apache2
-        state: present
-        update_cache: yes
+## Getting Started
 
-    - name: Start Apache Service
-      service:
-        name: apache2
-        state: started
-        enabled: yes
+### Installation and Running the App
 
-    - name: Deploy HTML Page
-      copy:
-        dest: /var/www/html/index.html
-        content: |
-          <html>
-          <head><title>My Web App</title></head>
-          <body>
-          <h1>Welcome to My Ansible Deployed Web Server!</h1>
-          <p>Deployment Successful 🚀</p>
-          </body>
-          </html>
-▶️ 7. Run the Playbook
-Bash
-ansible-playbook -i hosts deploy_web.yml
-🌍 8. Verify Deployment
-Open browser and go to:
+1. Install dependencies:
+```bash
+npm install
+```
 
-http://<target_ip>
-You should see:
+2. Start the development server:
+```bash
+npm run dev
+```
 
-Welcome to My Ansible Deployed Web Server!
-⚙️ 9. Optional Improvements
-You can extend this by:
-Using roles for better structure
-Adding Nginx instead of Apache
-Deploying Node.js / Flask app
-Using templates (.j2) instead of static HTML
-Ansible playbook
+3. Open your browser and go to:
+```
+http://localhost:5173
+```
 
-1}sudo apt update
-sudo apt install ansible -y
+### Setting Up API Keys
 
-2}ansible --version
+To use the AI features, you'll need to create a `.env` file in your project root. You can copy `.env.example` as a template:
 
-3}sudo apt install openserver-ssh
+```env
+VITE_ANTHROPIC_API_KEY=your_key_here
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-3}ssh-keygen
+#### Where to Get Free API Keys
 
-4}create file: nano hosts
+| Service | Website | Free Option |
+|---------|---------|------------|
+| Anthropic (Claude AI) | https://console.anthropic.com | $5 initial credits |
+| Supabase | https://supabase.com | Free tier with 500MB database |
 
-[local]
-localhost ansible_connection=local
+**Important Note:** The app works completely fine without any API keys configured. It includes built-in sample data that lets you try the full features. When you add the Anthropic API key, you'll unlock real AI-powered itinerary generation.
 
-5}test ping: ansible -i hosts all -m ping
+## How the App Is Organized
 
-6}create yml: nano ping.yml
+The code is organized into these main folders:
 
-- name: Ping local
-  hosts: all
-  tasks:
-    - name: Test ping
-      ping:
+```
+src/
+├── context/           Main app state and data management
+├── services/          AI-related functions (aiService.js)
+├── pages/             Different screens the user sees
+│   ├── auth/          Login and registration pages
+│   ├── Landing.jsx    Welcome/home page
+│   ├── Dashboard.jsx  User's main dashboard
+│   ├── CreateTrip.jsx Travel planning wizard (4 steps)
+│   ├── Itinerary.jsx  Trip details and information tabs
+│   ├── Trips.jsx      List of all trips
+│   ├── Explore.jsx    Discover destinations
+│   ├── Profile.jsx    User account settings
+│   └── Budget.jsx     Budget tracking and charts
+└── components/        Reusable UI pieces
+    └── layout/        App header and navigation menu
+```
 
-7}run: ansible-playbook -i hosts ping.yml
+## Design and Colors
+
+The app uses a color scheme inspired by travel and adventure:
+
+- **Main Color:** Ocean Blue (#0077BE)
+- **Highlight Color:** Sunset Orange (#FF6B35)
+- **Background Color:** Warm Sand (#F5E6D3)
+- **Fonts:** Poppins for headings, Plus Jakarta Sans for regular text
+
+## Main Features
+
+- **AI Trip Planning:** Let the AI suggest itineraries for your trips
+- **Step-by-Step Trip Creation:** Easy 4-step wizard to plan your trip
+- **Budget Management:** Track and visualize your trip spending with charts
+- **Destination Exploration:** Discover new places to visit
+- **User Accounts:** Create a profile and manage your trips
+- **Mobile-Friendly:** Works great on phones, tablets, and computers
+- **Works Offline:** Saves data locally on your device
